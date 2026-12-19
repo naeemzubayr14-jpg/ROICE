@@ -3,28 +3,38 @@ import hashlib
 import json
 import time
 
+MAX_SUPPLY = 12_000_000
+BLOCK_REWARD = 12
+
 class ROICEBlock:
     def __init__(self, number, data, previous_hash):
         self.number = number
         self.data = data
         self.previous_hash = previous_hash
         self.timestamp = time.time()
+        self.nonce = 0
         self.hash = self.calculate_hash()
 
     def calculate_hash(self):
-        block_data = json.dumps({
+        content = {
             "number": self.number,
             "data": self.data,
             "previous_hash": self.previous_hash,
-            "timestamp": self.timestamp
-        }, sort_keys=True)
+            "timestamp": self.timestamp,
+            "nonce": self.nonce
+        }
+        encoded = json.dumps(content, sort_keys=True).encode()
+        return hashlib.sha256(encoded).hexdigest()
 
-        return hashlib.sha256(
-            block_data.encode()
-        ).hexdigest()
-
+    def mine(self, difficulty=2):
+        target = "0" * difficulty
+        while not self.hash.startswith(target):
+            self.nonce += 1
+            self.hash = self.calculate_hash()
+        return self.hash
 
 print("WELCOME TO ROICE")
 print("Coin: R1")
-print("Maximum supply: 12,000,000")
-print("Blockchain prototype created!")
+print("Maximum supply:", MAX_SUPPLY)
+print("Mining reward:", BLOCK_REWARD)
+print("Proof of Work prototype ready!")
