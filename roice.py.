@@ -1,0 +1,30 @@
+
+import hashlib
+import json
+import time
+
+class ROICEBlock:
+    def __init__(self, number, data, previous_hash):
+        self.number = number
+        self.data = data
+        self.previous_hash = previous_hash
+        self.timestamp = time.time()
+        self.hash = self.calculate_hash()
+
+    def calculate_hash(self):
+        block_data = json.dumps({
+            "number": self.number,
+            "data": self.data,
+            "previous_hash": self.previous_hash,
+            "timestamp": self.timestamp
+        }, sort_keys=True)
+
+        return hashlib.sha256(
+            block_data.encode()
+        ).hexdigest()
+
+
+print("WELCOME TO ROICE")
+print("Coin: R1")
+print("Maximum supply: 12,000,000")
+print("Blockchain prototype created!")
