@@ -64,3 +64,13 @@ send_r1("Wallet 1", "Wallet 2", 10)
 
 print("Wallet 1:", balances["Wallet 1"], "R1")
 print("Wallet 2:", balances["Wallet 2"], "R1")
+# ROICE BLOCK EXPLORER
+
+def explore_block(block):
+    print("===== ROICE BLOCK =====")
+    print("Block number:", block.number)
+    print("Block data:", block.data)
+    print("Block hash:", block.calculate_hash())
+    print("Previous hash:", block.previous_hash)
+
+print("ROICE Explorer ready!")
