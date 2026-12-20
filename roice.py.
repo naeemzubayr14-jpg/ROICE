@@ -38,3 +38,13 @@ print("Coin: R1")
 print("Maximum supply:", MAX_SUPPLY)
 print("Mining reward:", BLOCK_REWARD)
 print("Proof of Work prototype ready!")
+# ROICE PRACTICE WALLET
+
+balances = {
+    "Wallet 1": 100,
+    "Wallet 2": 0
+}
+
+print("ROICE WALLETS")
+print("Wallet 1:", balances["Wallet 1"], "R1")
+print("Wallet 2:", balances["Wallet 2"], "R1")
