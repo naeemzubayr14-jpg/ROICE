@@ -48,3 +48,19 @@ balances = {
 print("ROICE WALLETS")
 print("Wallet 1:", balances["Wallet 1"], "R1")
 print("Wallet 2:", balances["Wallet 2"], "R1")
+# ROICE PRACTICE TRANSACTIONS
+
+def send_r1(sender, receiver, amount):
+    if amount <= 0:
+        print("Invalid amount")
+    elif balances[sender] < amount:
+        print("Insufficient balance")
+    else:
+        balances[sender] -= amount
+        balances[receiver] += amount
+        print("Transaction successful!")
+
+send_r1("Wallet 1", "Wallet 2", 10)
+
+print("Wallet 1:", balances["Wallet 1"], "R1")
+print("Wallet 2:", balances["Wallet 2"], "R1")
