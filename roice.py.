@@ -74,3 +74,15 @@ def explore_block(block):
     print("Previous hash:", block.previous_hash)
 
 print("ROICE Explorer ready!")
+# ROICE NETWORK INFORMATION
+
+def roice_network():
+    print("===== ROICE NETWORK =====")
+    print("Name: ROICE")
+    print("Symbol: R1")
+    print("Maximum supply: 12,000,000 R1")
+    print("Consensus: Proof of Work")
+    print("Status: Development")
+    print("Learn. Trade. Grow.")
+
+roice_network()
