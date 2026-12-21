@@ -86,3 +86,24 @@ def roice_network():
     print("Learn. Trade. Grow.")
 
 roice_network()
+# ROICE BLOCKCHAIN VERIFICATION
+
+def verify_chain(chain):
+    for i in range(1, len(chain)):
+        current = chain[i]
+        previous = chain[i - 1]
+
+        if current.previous_hash != previous.calculate_hash():
+            return False
+
+    return True
+
+# ROICE BLOCK HISTORY
+
+def show_roice_history():
+    for block in blocks:
+        print(f"Block {block.number} | {block.data}")
+        print("Hash:", block.calculate_hash())
+        print()
+
+print("ROICE verification and history ready!")
